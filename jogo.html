@@ -440,7 +440,7 @@ function montarLinkFormulario(base, vals) {
 }
 
 const POR_ANDAR = 10;
-const VERSAO = '1.1.0';
+const VERSAO = '1.1.1';
 const DICAS = {
 '1-01':'O print mostra o texto que está entre as aspas. As aspas aparecem na tela?',
 '1-02':'Procure a linha em que o texto não está entre aspas.',
@@ -830,7 +830,7 @@ function telaPlacar() {
     <h1 style="font-size:40px">Nota sugerida: <span>${fmtNota(nota)}</span></h1>
     ${save.run ? `<p class="aviso">Você está no meio do andar ${esc(andarAtual().nome)}. O placar guarda só os <b>andares concluídos</b>. Em outro computador, esse andar recomeça.</p>` : ''}
     <img id="prev" src="${url}" alt="Imagem do placar">
-    <div class="codigo-grande">Código de conferência (anote ou fotografe):<code>${esc(codigo)}</code><small>Com ele ou com a imagem você continua em outro computador.</small></div>
+    <div class="codigo-grande">Código de conferência (anote ou fotografe):<code id="codTxt">${esc(codigo)}</code><button class="btn sec" id="copiarCod">📋 Copiar código</button><small>Com ele ou com a imagem você continua em outro computador.</small><small><b>Cópia de segurança:</b> cole o código no comentário particular da atividade no Classroom. Se a imagem estragar, o código continua valendo.</small></div>
     <button class="btn full" id="baixar">⬇️ Baixar imagem do placar (PNG)</button></div>
     ${linkForm ? `<div class="panel"><h2>📨 Entregar a nota</h2><ol class="steps">
       <li>Toque em <b>Enviar minha nota</b>. Abre um formulário do Google já preenchido, em outra aba.</li>
@@ -857,6 +857,15 @@ function telaPlacar() {
   };
   if ($('#enviar')) $('#enviar').onclick = () => { passeLivre = true; pop('Formulário aberto em outra aba'); };
   $('#map').onclick = () => save.run ? telaPergunta() : telaMapa();
+  $('#copiarCod').onclick = async () => {
+    const b = $('#copiarCod');
+    try { await navigator.clipboard.writeText(codigo); b.textContent = 'Copiado!'; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents($('#codTxt'));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { document.execCommand('copy'); b.textContent = 'Copiado!'; } catch (er) { b.textContent = 'Selecionado: copie com Ctrl+C'; }
+    }
+  };
 }
 
 /* ---------- PNG: guardar e ler os dados do jogo dentro da imagem ---------- */
