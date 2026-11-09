@@ -151,6 +151,12 @@ body.batalha #home{display:none}
 
 /* sem ligaduras: // e != aparecem sempre como dois caracteres */
 pre,code,.ln,.blk,.op code,.code,.out,.real,.mk,#cod,#rcod{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+.dica-btn{margin-top:12px}.dica-box{margin-top:8px;background:#fff4c2;color:#2a2200;border-radius:10px;padding:10px 14px;font-weight:600}
+.como{margin:8px 0 12px;background:var(--pn2);border-radius:10px;padding:6px 12px}.como summary{cursor:pointer;font-weight:700;min-height:34px;display:flex;align-items:center}.como ol{margin:4px 0 8px;padding-left:22px}
+.aviso{background:#fff4c2;color:#2a2200;border-radius:10px;padding:10px 14px;font-weight:600;text-align:left}
+.codigo-grande{display:flex;flex-direction:column;gap:6px;align-items:center;margin:12px 0;padding:12px;border:2px dashed var(--gold);border-radius:12px;color:var(--ink)}
+.codigo-grande code{font-size:clamp(20px,6vw,30px);font-weight:800;letter-spacing:2px;color:var(--gold);word-break:break-all}.codigo-grande small{color:var(--mut)}
+.linkbtn{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;font:inherit;cursor:pointer}
 </style></head><body>
 <div class="topbar"><a class="icon-btn" id="home" href="index.html" aria-label="Início do site" style="text-decoration:none">🏠</a><span class="brand">🐍 Dungeon do <span>Python</span></span><button class="icon-btn" id="som" aria-label="Som">🔊</button><button class="icon-btn rst" id="reiniciar">🔁 Reiniciar</button></div>
 <div class="wrap" id="app"></div>
@@ -434,6 +440,99 @@ function montarLinkFormulario(base, vals) {
 }
 
 const POR_ANDAR = 10;
+const VERSAO = '1.1.0';
+const DICAS = {
+'1-01':'O print mostra o texto que está entre as aspas. As aspas aparecem na tela?',
+'1-02':'Procure a linha em que o texto não está entre aspas.',
+'1-03':'A vírgula dentro do print separa as partes. Na tela, a vírgula vira o quê?',
+'1-04':'Para trocar {heroi} pelo valor, falta uma letra antes das aspas.',
+'1-05':'Olhe antes das aspas: tem a letra f? Sem ela, as chaves viram texto comum.',
+'1-06':'Na f-string, a variável vai dentro de um tipo de parênteses específico. Qual é?',
+'1-07':'O Python diferencia maiúscula de minúscula. Compare o nome criado com o nome usado.',
+'1-08':'Quando a variável recebe um valor novo, o antigo continua lá?',
+'1-09':'Cada vírgula dentro do print vira um espaço na tela.',
+'1-10':'Aspas simples funcionam igual às duplas. Elas aparecem na tela?',
+'1-11':'Conte as aspas de cada linha: toda aspa aberta precisa fechar.',
+'1-12':'Tem f antes das aspas, então {arma} vira o valor guardado em arma.',
+'1-13':'Para aparecer Rui e 5, as duas variáveis precisam ir entre chaves, e a f-string precisa do f.',
+'1-14':'O print mostra o valor da variável, não o nome dela. E a vírgula vira espaço.',
+'1-15':'Dentro das chaves vai o nome EXATO da variável criada na linha 1.',
+'1-16':'Está entre aspas. Texto entre aspas é mostrado como está ou vira conta?',
+'1-17':'Conte os parênteses: todo ( precisa do seu ).',
+'1-18':'Três coisas: print com p minúsculo, texto entre aspas e aspas fechadas.',
+'1-19':'A variável guarda só o último valor que recebeu.',
+'1-20':'Cada vírgula vira um espaço, e a variável mostra o valor dela.',
+'2-01':'Sem aspas, 10 e 8 são números. O que o + faz com números?',
+'2-02':'Com aspas, "10" e "8" são textos. O + entre textos junta um no outro.',
+'2-03':'O Python avisa o erro na linha em que tenta somar número com texto.',
+'2-04':'Some os três valores: 10, 8 e 6.',
+'2-05':'Nome de variável não pode ter espaço, não pode começar com número e não usa hífen.',
+'2-06':'A multiplicação vem antes da soma. Faça 2 vezes espada primeiro.',
+'2-07':'Primeiro as variáveis existem, depois a conta usa elas, e o print fica por último.',
+'2-08':'Quanto é 40 e 15 para dar 55? Qual sinal faz isso?',
+'2-09':'O asterisco * é multiplicação.',
+'2-10':'Soma e subtração vão da esquerda para a direita: comece por 10 - 4.',
+'2-11':'Quanto é 30 e 12 para dar 18? Qual sinal faz isso?',
+'2-12':'O Python faz a conta do lado direito primeiro e guarda o resultado de volta.',
+'2-13':'Compare letra por letra o nome criado na linha 2 com o nome usado na linha 3.',
+'2-14':'Com vírgula, o print junta texto e número e coloca um espaço.',
+'2-15':'Nome de variável: sem espaço, sem começar com número, sem hífen. Use _.',
+'2-16':'total guarda a soma de a e b. A f-string troca {total} pelo valor.',
+'2-17':'Primeiro as variáveis, depois a conta, por último o print.',
+'2-18':'Multiplicação antes da soma: faça 3 vezes 4 primeiro.',
+'2-19':'Para dar 24, o print precisa SOMAR as variáveis, sem aspas.',
+'2-20':'Entre xp e bonus falta um sinal de conta.',
+'3-01':'input() sempre devolve texto. Texto + texto junta.',
+'3-02':'int() transforma o texto em número. Número + número soma.',
+'3-03':'// é a divisão inteira: faz a divisão e fica só com a parte inteira.',
+'3-04':'% dá o resto: quanto sobra depois de dividir 17 em grupos de 5?',
+'3-05':'O resultado precisa ser 10, sem ponto. Qual divisão dá só o inteiro?',
+'3-06':'int() consegue transformar letras em número?',
+'3-07':'Faça por partes: 11 + 2 = 13. 221 // 13 = ? O João recebe o dobro disso.',
+'3-08':'Sem parênteses, a divisão acontece antes da soma. Onde faltam os parênteses?',
+'3-09':'20 ÷ 3 dá 6 e um pouco. A divisão inteira // fica com qual parte?',
+'3-10':'Quanto sobra depois de tirar grupos de 3 de 20?',
+'3-11':'A divisão com uma barra / sempre dá número com ponto.',
+'3-12':'int("12") vira o número 12. Agora some 3.',
+'3-13':'int() transformou o 5 em número. Some 2.',
+'3-14':'O + não junta número com texto. Em qual linha isso acontece?',
+'3-15':'O João vale por 2 amigos. Em qual linha a conta esqueceu disso?',
+'3-16':'Qual função transforma o texto "15" em número inteiro?',
+'3-17':'Os parênteses vêm primeiro: 8 + 2 = 10. Depois 1000 // 10.',
+'3-18':'Sem parênteses, a divisão vem antes: 1000 // 8 primeiro, depois + 2.',
+'3-19':'5 + 2 = 7. Quanto sobra ao dividir 77 por 7?',
+'3-20':'O resultado tem que dar 2. Calcule cada opção com a = 3 e n = 1, começando pelos parênteses de dentro.',
+'4-01':'Ordem: ler o total, ler os amigos, calcular a parte de cada amigo, calcular o João, mostrar.',
+'4-02':'Faça a conta por partes, começando pelos parênteses de dentro: n + 2 primeiro.',
+'4-03':'Procure a linha em que a conta está escrita fora de ordem.',
+'4-04':'100 // 7 dá quanto? E quanto sobra?',
+'4-05':'Só a f-string com o nome entre chaves troca pelo valor.',
+'4-06':'Ler, ler, calcular, mostrar.',
+'4-07':'As três variáveis podem vir em qualquer ordem, mas antes da soma. O print fica por último.',
+'4-08':'As variáveis precisam existir antes do print que usa elas.',
+'4-09':'5 + 2 = 7. 100 // 7 e 100 % 7.',
+'4-10':'Conte os parênteses da linha 2: quantos abrem e quantos fecham?',
+'4-11':'O João recebe o DOBRO. Em qual linha o programa somou em vez de multiplicar?',
+'4-12':'int(x) transforma "5" em número 5. Some duas vezes.',
+'4-13':'O João vale por quantos amigos? Esse é o número que falta.',
+'4-14':'Confira: parênteses fechados, f antes das aspas e nome da variável igualzinho.',
+'4-15':'// e * vão da esquerda para a direita: 7 // 2 primeiro.',
+'4-16':'Texto e número juntos no print: use vírgula. O + não junta texto com número.',
+'4-17':'Com int(), 21 é número. 21 vezes 2.',
+'4-18':'int("10") vira 10. Agora 10 // 3.',
+'4-19':'Compare o nome usado no print com o nome criado na linha 2. Maiúscula conta!',
+'4-20':'11 + 2 = 13. 221 // 13.',
+};
+const COMO_TIPO = {
+  prever: ['Leia o código de cima para baixo, uma linha por vez.', 'Anote o valor de cada variável.', 'Aspas = texto. Sem aspas = número ou variável.'],
+  escolha: ['Leia o que precisa aparecer na tela.', 'Para cada opção, imagine o que ela mostraria.', 'Fique com a que mostra exatamente o pedido.'],
+  valido: ['Procure em cada opção: aspas fechadas, parênteses fechados, letra maiúscula errada.', 'Só uma não tem nenhum desses problemas.'],
+  lacuna: ['Olhe o que precisa aparecer na tela.', 'Teste cada opção no lugar do ?.', 'Escolha a que dá o resultado pedido.'],
+  bug: ['Leia linha por linha procurando o erro de escrita.', 'Confira aspas, parênteses, nomes de variáveis e sinais de conta.', 'Toque na linha com o problema.'],
+  logica: ['O programa roda, mas o resultado está errado.', 'Faça a conta de cada linha com os números do exemplo.', 'Toque na linha em que a conta sai diferente do esperado.'],
+  parsons: ['Primeiro as linhas que criam ou leem variáveis.', 'Depois as contas.', 'O print fica por último.'],
+};
+
 const KEY = 'dungeon_python_v2', META = 'dungeon_python_meta_v2';
 const HEROIS = [{e:'🧙',n:'Maga',d:'Lê o código com calma'},{e:'🛡️',n:'Guardião',d:'Não desiste nunca'},{e:'🏹',n:'Arqueira',d:'Acerta de primeira'}];
 const TIPO = {prever:'Preveja a saída',escolha:'Escolha a linha certa',valido:'Escolha o código válido',lacuna:'Complete o código',bug:'Caça ao bug',logica:'Bug de lógica',parsons:'Monte o código',conceito:'Pergunta',ordenar:'Ponha em ordem',trecho:'Ache o problema'};
@@ -465,6 +564,17 @@ function modal(titulo, html, botoes) {
 }
 function topo() { window.scrollTo(0, 0); document.body.classList.remove('batalha'); }
 
+/* ---------- relatar problema (comentário particular no Classroom) ---------- */
+function relatar(id) {
+  const link = ((window.DUNGEON_CONFIG || {}).classroom) || 'https://classroom.google.com/';
+  modal('🐞 Relatar um problema', `<ol class="steps">
+    <li>Anote o código${id ? ': <b>#' + esc(id) + '</b>' : ' da pergunta (aparece no canto, ex.: <b>#2-07</b>)'}.</li>
+    <li>Abra o <b>Google Classroom</b> e entre na atividade do jogo.</li>
+    <li>Em <b>Comentários particulares</b>, escreva o código e o que aconteceu. Exemplo: <i>#2-07: marquei a resposta certa e deu errado.</i></li></ol>
+    <p class="sub">Só o professor vê o comentário particular.</p>`,
+    [{ t: 'Fechar', cls: 'sec' }, { t: 'Abrir o Classroom', fn: () => { passeLivre = true; window.open(link, '_blank', 'noopener'); } }]);
+}
+
 /* ---------- reiniciar (botão fixo no topo) ---------- */
 $('#som').onclick = () => { som = !som; $('#som').textContent = som ? '🔊' : '🔇'; };
 $('#reiniciar').onclick = () => modal('🔁 Reiniciar o jogo?',
@@ -490,14 +600,19 @@ function telaInicio() {
     <div class="panel"><h2>${id ? '👋 Jogador' : '1. Quem está jogando?'}</h2>${form}<div class="hint" id="hint"></div></div>
     <div class="panel"><h2>Como funciona</h2><ul class="how">
       <li>Cada andar sorteia <b>10 perguntas</b> de um banco de 20. As alternativas também mudam de lugar.</li>
+      <li>Travou? Toque em <b>💡 Dica</b>. Não custa coração.</li>
       <li>Acertou: golpe no monstro. <b>Errou: perde 1 ❤️</b> e a pergunta volta para o fim da fila.</li>
       <li>Perdeu os 3 ❤️? Recomeça o andar com perguntas novas.</li>
       <li>Recarregar a página <b>não devolve corações</b>: o jogo continua de onde parou.</li>
       <li>No final, <b>envie sua nota</b> pelo botão da tela de placar e baixe a imagem como comprovante.</li>
-      <li>Trocou de computador? Use <b>Já joguei em outro computador</b> com a imagem do placar que você baixou.</li>
+      <li>Bateu o sinal? Toque em <b>💾 Salvar</b> (também no meio do andar): o placar guarda os andares concluídos.</li>
+      <li>Trocou de computador? Use <b>Já joguei em outro computador</b> com a imagem do placar ou o código.</li>
     </ul></div>
     <button class="btn full" id="go">${cont ? '▶ Continuar: ' + cont.nome : '⚔️ Entrar na Dungeon'}</button>
-    <button class="btn sec full" id="rest" style="margin-top:12px">📂 Já joguei em outro computador</button>`;
+    <button class="btn sec full" id="rest" style="margin-top:12px">📂 Já joguei em outro computador</button>
+    <button class="btn sec full" id="relatoIni" style="margin-top:12px">🐞 Achou um erro? Relatar um problema</button>
+    <p class="foot">Versão ${VERSAO}</p>`;
+  $('#relatoIni').onclick = () => relatar('');
   $('#rest').onclick = telaRestaurar;
   if (id) {
     $('#naoSou').onclick = () => modal('Trocar de aluno?', '<p>O progresso de <b>' + esc(id.nome) + '</b> neste navegador será apagado para você começar do zero.</p>',
@@ -524,7 +639,7 @@ function telaMapa() {
   <div class="map">${ANDARES.map((a, i) => { const lock = a.id > save.lib, s = st[i], ativo = run && run.aid === a.id, nx = ativo || (!run && a.id === save.lib && !s), t = (save.andares[a.id] || {}).tent || 0;
     return `<button class="floor ${lock ? 'lock' : ''} ${nx ? 'next' : ''}" data-a="${a.id}" ${lock ? 'disabled' : ''}><span class="fi">${lock ? '🔒' : a.icone}</span><span class="ft"><b>${a.id}. ${a.nome}</b><small>${a.tema}${t ? ' · ' + t + (t > 1 ? ' tentativas' : ' tentativa') : ''}</small>${ativo ? `<br><span class="cta">▶ Continuar · ${'❤️'.repeat(run.vidas)}${'🖤'.repeat(3 - run.vidas)} · golpe ${Math.min(run.acertos + 1, run.total)}/${run.total}</span>` : nx ? '<br><span class="cta">👉 Jogar agora</span>' : ''}</span><span class="st">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</span></button>`; }).join('')}</div>
   <div class="notabox"><span>Nota sugerida até agora</span><b>${fmtNota(nota)} / 10</b></div>
-  ${run ? '<button class="btn sec full" id="placar" disabled>📸 Placar: termine o andar em andamento</button>' : `<button class="btn ${save.fim ? '' : 'sec'} full" id="placar">📸 ${save.fim ? 'Ver e baixar meu placar final' : 'Baixar placar parcial'}</button>`}
+  <button class="btn ${save.fim && !run ? '' : 'sec'} full" id="placar">💾 ${save.fim ? 'Ver e baixar meu placar final' : 'Salvar: baixar placar parcial'}</button>
   <p class="foot">Cada andar concluído vale até 2,5 pontos: ★ 1,5 · ★★ 2,0 · ★★★ 2,5.<br>Dá para rejogar um andar para melhorar as estrelas.</p>`;
   app.querySelectorAll('.floor:not([disabled])').forEach(b => b.onclick = () => {
     const id = +b.dataset.a;
@@ -534,7 +649,7 @@ function telaMapa() {
     modal('Abandonar o andar?', '<p>Você está no meio do andar <b>' + esc(atual.nome) + '</b>. Se começar outro andar agora, perde essa tentativa.</p>',
       [{ t: '▶ Voltar ao ' + atual.nome, cls: 'sec', fn: telaPergunta }, { t: 'Abandonar', cls: 'red', fn: () => iniciar(id) }]);
   });
-  if (!run) $('#placar').onclick = telaPlacar;
+  $('#placar').onclick = telaPlacar;
 }
 
 /* ---------- batalha ---------- */
@@ -548,7 +663,7 @@ function iniciar(id) {
 }
 function hud() {
   const r = save.run, a = andarAtual(), pct = 100 * (r.total - r.acertos) / r.total;
-  return `<div class="hud"><span class="hearts" aria-label="${r.vidas} vidas">${'❤️'.repeat(r.vidas)}${'🖤'.repeat(3 - r.vidas)}</span><span class="qn">Golpe ${Math.min(r.acertos + 1, r.total)}/${r.total}</span><span class="xp">⭐ ${r.xp}</span><button class="icon-btn" id="paraMapa">🗺️ Mapa</button></div>
+  return `<div class="hud"><span class="hearts" aria-label="${r.vidas} vidas">${'❤️'.repeat(r.vidas)}${'🖤'.repeat(3 - r.vidas)}</span><span class="qn">Golpe ${Math.min(r.acertos + 1, r.total)}/${r.total}</span><span class="xp">⭐ ${r.xp}</span><button class="icon-btn" id="paraMapa">🗺️ Mapa</button><button class="icon-btn" id="paraSalvar" title="Salvar os andares concluídos">💾 Salvar</button></div>
   <div class="arena"><span class="foe" id="foe">${a.ini_ico}</span><div class="foe-info"><b>${a.inimigo}</b> <small style="color:var(--mut)">· ${a.nome}</small><div class="bar"><i style="width:${pct}%"></i></div></div><span style="font-size:34px">${HEROIS[meta.hero || 0].e}</span></div>`;
 }
 const codeHtml = src => '<div class="code"><pre>' + hl(src) + '</pre></div>';
@@ -574,11 +689,20 @@ function telaPergunta() {
   }
   else if (q.tipo === 'conceito') { corpo = (q.caso ? '<div class="caso-q">' + esc(q.caso) + '</div>' : '') + opsHtml(q.ops, true); }
   else if (q.tipo === 'trecho') { perg = perg || 'Toque no trecho com o problema.'; corpo = (q.caso ? '<div class="caso-q">' + esc(q.caso) + '</div>' : '') + '<div class="lines">' + q.linhas.map((l, i) => `<button class="ln tx" data-i="${i}"><span class="n">${i + 1}</span><span>${esc(l)}</span></button>`).join('') + '</div>'; }
-  app.innerHTML = hud() + `<div class="qcard" id="qcard"><span class="qid" title="Código da pergunta">#${q.id}</span><span class="qtype">${TIPO[q.tipo]}</span><p class="qtxt">${esc(perg)}</p>${corpo}<div id="fb"></div></div>`;
+  app.innerHTML = hud() + `<div class="qcard" id="qcard"><span class="qid" title="Código da pergunta">#${q.id}</span><span class="qtype">${TIPO[q.tipo]}</span><p class="qtxt">${esc(perg)}</p>${comoHtml(q.tipo)}${corpo}
+    ${DICAS[q.id] ? `<button class="icon-btn dica-btn" id="dicaBtn" aria-expanded="false">💡 Dica (não custa ❤️)</button><div class="dica-box" id="dicaBox" hidden>${esc(DICAS[q.id])}</div>` : ''}<div id="fb"></div></div>`;
   $('#paraMapa').onclick = telaMapa;
+  $('#paraSalvar').onclick = telaPlacar;
+  if ($('#dicaBtn')) $('#dicaBtn').onclick = () => { const bx = $('#dicaBox'); bx.hidden = !bx.hidden; $('#dicaBtn').setAttribute('aria-expanded', String(!bx.hidden)); r.dicas = (r.dicas || 0) + (bx.hidden ? 0 : 1); store(); };
   if (q.tipo === 'parsons' || q.tipo === 'ordenar') { drawPz(q); $('#testar').onclick = () => { if (r.pz.pool.length) { pop(q.tipo === 'ordenar' ? 'Coloque todos os itens' : 'Encaixe todas as peças'); return; } responder(q.aceitas.includes(r.pz.ans.join(',')), q); }; }
   else if (q.tipo === 'bug' || q.tipo === 'logica' || q.tipo === 'trecho') app.querySelectorAll('.ln').forEach(b => b.onclick = () => { const i = +b.dataset.i, ok = i === q.c; app.querySelectorAll('.ln').forEach(x => x.disabled = true); b.classList.add(ok ? 'ok' : 'no'); if (!ok) app.querySelector(`.ln[data-i="${q.c}"]`).classList.add('ok'); responder(ok, q); });
   else app.querySelectorAll('.op').forEach(b => b.onclick = () => { const i = +b.dataset.i, ok = i === q.c; if (q.tipo === 'lacuna') $('#slot').textContent = q.ops[i]; app.querySelectorAll('.op').forEach(x => x.disabled = true); b.classList.add(ok ? 'ok' : 'no'); if (!ok) app.querySelector(`.op[data-i="${q.c}"]`).classList.add('ok'); responder(ok, q, i); });
+}
+function comoHtml(tipo) {
+  const p = COMO_TIPO[tipo]; if (!p) return '';
+  const k = 'dungeon_python_como_' + tipo; let visto = false;
+  try { visto = !!localStorage.getItem(k); localStorage.setItem(k, '1'); } catch (e) {}
+  return `<details class="como" ${visto ? '' : 'open'}><summary>📋 Como resolver</summary><ol>${p.map(t => '<li>' + esc(t) + '</li>').join('')}</ol></details>`;
 }
 function drawPz(q) {
   const r = save.run, txt = q.tipo === 'ordenar', L = txt ? q.itens : q.linhas, blk = (i, w) => `<button class="blk${txt ? ' tx' : ''}" data-i="${i}" data-w="${w}"><span class="n">${w === 'ans' ? r.pz.ans.indexOf(i) + 1 : '•'}</span>${txt ? '<span>' + esc(L[i]) + '</span>' : '<code>' + hl(L[i]) + '</code>'}</button>`;
@@ -612,11 +736,12 @@ function responder(ok, q, escolha) {
   else if (q.tipo === 'ordenar') real = 'Ordem certa:\n' + q.itens.map((t, k) => (k + 1) + '. ' + t).join('\n');
   else if (q.tipo === 'trecho' && q.fix) real = 'Como deveria ser:\n' + q.fix;
   if (q.fonte) real += (real ? '\n\n' : '') + 'Fonte: ' + q.fonte;
-  $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? '✅ Acertou!' : '❌ Não foi dessa vez'}</h3><p>${esc(q.exp)}</p>${real ? '<div class="real">' + esc(real) + '</div>' : ''}<p class="fb-id">Achou algo estranho nesta pergunta? Avise o professor o código <b>#${q.id}</b>.</p>
+  $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? '✅ Acertou!' : '❌ Não foi dessa vez'}</h3><p>${esc(q.exp)}</p>${real ? '<div class="real">' + esc(real) + '</div>' : ''}<p class="fb-id">Achou algo estranho nesta pergunta? <button class="linkbtn" id="relatoQ">Relatar ao professor (código #${q.id})</button></p>
    <button class="btn full" id="cont">${fim === 'venceu' ? '🏆 Ver vitória' : fim === 'perdeu' ? '💀 Continuar' : ok ? '⚔️ Próximo ataque' : '🔁 Continuar (essa pergunta volta depois)'}</button></div>`;
   if ($('#testar')) { $('#testar').disabled = true; app.querySelectorAll('.blk').forEach(b => b.disabled = true); }
   $('#cont').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   const qAndar = andarAtualOu(r.aid);
+  $('#relatoQ').onclick = () => relatar(q.id);
   $('#cont').onclick = () => fim === 'venceu' ? telaVitoria() : fim === 'perdeu' ? telaDerrota(qAndar) : telaPergunta();
 }
 function andarAtualOu(id) { return ANDARES.find(a => a.id === id); }
@@ -703,7 +828,9 @@ function telaPlacar() {
   const linkForm = montarLinkFormulario((window.DUNGEON_CONFIG || {}).formulario, { NOME: meta.id.nome, NUMERO: meta.id.numero, TURMA: meta.id.turma, NOTA: fmtNota(nota), CODIGO: codigo, ESTRELAS: st.join('/'), SAIDAS: save.saidas, SITUACAO: save.fim ? 'completo' : 'parcial' });
   app.innerHTML = `<div class="panel center"><p class="sub" style="margin:0">${save.fim ? 'Resultado final' : 'Placar parcial'}</p>
     <h1 style="font-size:40px">Nota sugerida: <span>${fmtNota(nota)}</span></h1>
+    ${save.run ? `<p class="aviso">Você está no meio do andar ${esc(andarAtual().nome)}. O placar guarda só os <b>andares concluídos</b>. Em outro computador, esse andar recomeça.</p>` : ''}
     <img id="prev" src="${url}" alt="Imagem do placar">
+    <div class="codigo-grande">Código de conferência (anote ou fotografe):<code>${esc(codigo)}</code><small>Com ele ou com a imagem você continua em outro computador.</small></div>
     <button class="btn full" id="baixar">⬇️ Baixar imagem do placar (PNG)</button></div>
     ${linkForm ? `<div class="panel"><h2>📨 Entregar a nota</h2><ol class="steps">
       <li>Toque em <b>Enviar minha nota</b>. Abre um formulário do Google já preenchido, em outra aba.</li>
@@ -718,7 +845,7 @@ function telaPlacar() {
       <li>Em <b>Seus trabalhos</b>, toque em <b>+ Adicionar ou criar</b> → <b>Arquivo</b> e escolha a imagem.</li>
       <li>Toque em <b>Entregar</b>.</li></ol>
       <p class="sub" style="margin-top:12px">O download não funcionou? Tire um print desta tela mostrando a imagem inteira e envie o print.</p></div>`}
-    <button class="btn sec full" id="map">🗺️ Voltar ao mapa</button>`;
+    <button class="btn sec full" id="map">${save.run ? '▶ Voltar ao andar' : '🗺️ Voltar ao mapa'}</button>`;
   $('#baixar').onclick = () => {
     ignorarSaidaAte = Date.now() + 8000;
     const bytes = pngComTexto(dataURLparaBytes(url), PNG_KEY, encodeURIComponent(JSON.stringify(dadosPNG(codigo))));
@@ -729,7 +856,7 @@ function telaPlacar() {
     pop('Imagem baixada!');
   };
   if ($('#enviar')) $('#enviar').onclick = () => { passeLivre = true; pop('Formulário aberto em outra aba'); };
-  $('#map').onclick = telaMapa;
+  $('#map').onclick = () => save.run ? telaPergunta() : telaMapa();
 }
 
 /* ---------- PNG: guardar e ler os dados do jogo dentro da imagem ---------- */
@@ -852,7 +979,7 @@ function telaRestaurar() {
 let saiuEm = 0, pegadinhaAtiva = false, ultimaPegadinha = 0, ignorarSaidaAte = 0, seletorAberto = false, passeLivre = false;
 const AVISOS = 4;
 const TITULOS = ['👀 Saiu da tela, é?', '🤨 De novo?!', '🕵️ Te peguei mais uma vez!', '☠️ Quarta vez…'];
-const emBatalha = () => !!save.run && !!meta.id;
+const emBatalha = () => !!save.run && !!meta.id && document.body.classList.contains('batalha');
 function marcarSaida() { if (!saiuEm && emBatalha()) saiuEm = Date.now(); }
 function voltou() {
   if (!saiuEm || document.hidden || !document.hasFocus()) return;   /* mouse passando sobre a janela sem foco não conta como volta */
@@ -893,7 +1020,7 @@ function contarSaida() {
   save.run.saidas > AVISOS ? gameOver() : pegadinha(save.run.saidas);
 }
 /* saiu da página no meio de uma pergunta (botão voltar, outro endereço) e voltou em menos de 30 min: conta como saída */
-window.addEventListener('pagehide', () => { if (save.run && meta.id && !pegadinhaAtiva) { save.foraDesde = Date.now(); store(); } });
+window.addEventListener('pagehide', () => { if (emBatalha() && !pegadinhaAtiva) { save.foraDesde = Date.now(); store(); } });
 document.addEventListener('visibilitychange', () => document.hidden ? marcarSaida() : voltou());
 window.addEventListener('blur', marcarSaida);
 window.addEventListener('focus', voltou);
